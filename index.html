@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<script>try{document.documentElement.dataset.theme=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){}</script>
 <link rel="icon" href="data:," />
 <title>سعر السوق النهاردة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,15 +19,34 @@
   --radius:18px;
 }
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:not([data-theme="light"]){
     --bg:#161a12; --card:#20261a; --ink:#f0ead8; --muted:#a9ad97;
     --green:#3fae6a; --green-d:#9fe0b6; --green-soft:#22392a;
     --orange:#f08a3c; --orange-soft:#3a2a18; --red:#e5735f; --red-soft:#3d211c;
     --line:#333b28; --shadow:0 6px 22px rgba(0,0,0,.4);
+    color-scheme:dark;
   }
 }
+:root[data-theme="dark"]{
+    --bg:#161a12; --card:#20261a; --ink:#f0ead8; --muted:#a9ad97;
+    --green:#3fae6a; --green-d:#9fe0b6; --green-soft:#22392a;
+    --orange:#f08a3c; --orange-soft:#3a2a18; --red:#e5735f; --red-soft:#3d211c;
+    --line:#333b28; --shadow:0 6px 22px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+/* الوضع النهاري معرّف صراحةً بالكامل وبعد قواعد الليل، فالدوسة عليه
+   تقلب خلفية الصفحة كلها للأبيض حتى لو جهاز الزائر نفسه على الوضع الليلي */
+:root[data-theme="light"]{
+  --bg:#fdf6ea; --card:#fffdf7; --ink:#26301f; --muted:#6d725f;
+  --green:#1e7a46; --green-d:#14532d; --green-soft:#e3f2e4;
+  --orange:#e86a17; --orange-soft:#fdeeda; --red:#c0392b; --red-soft:#fbe9e6;
+  --line:#eadfc8; --shadow:0 6px 22px rgba(90,60,10,.10);
+  color-scheme:light;
+}
+html,body,.card,.basket,.meal,.bcard,.field,.topbar,.bottomnav,.drawer,.search,.chip,.checker,.cheap,.note,.featured,.tools,.total,.fair{
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--bg)}
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:"Tajawal",system-ui,sans-serif; font-size:18px; line-height:1.65;
@@ -158,7 +178,8 @@ section{margin-top:34px}
 /* shop + footer */
 .shop{margin-top:38px;background:linear-gradient(135deg,var(--green-d),var(--green));border-radius:24px;
   padding:26px 22px;color:#f4fbef;box-shadow:var(--shadow)}
-@media(prefers-color-scheme:dark){.shop{background:linear-gradient(135deg,#173d24,#1e7a46)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .shop{background:linear-gradient(135deg,#173d24,#1e7a46)}}
+:root[data-theme="dark"] .shop{background:linear-gradient(135deg,#173d24,#1e7a46)}
 .shop h2{margin:0 0 8px;font-size:clamp(23px,5vw,30px);font-weight:900;color:#fff}
 .shop p{margin:0 0 6px;font-size:17.5px;max-width:680px}
 .shop .btn{flex:none;margin-top:14px;background:#fff;color:#14532d;padding-inline:26px}
@@ -181,7 +202,8 @@ footer a{color:var(--green);font-weight:700}
   inset-inline:0;margin:0 auto;width:max-content;max-width:92vw;background:var(--green-d);color:#fff;
   font-weight:800;padding:11px 22px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;
   transition:opacity .25s;z-index:30;text-align:center}
-@media(prefers-color-scheme:dark){.toast{background:#2c7a49}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .toast{background:#2c7a49}}
+:root[data-theme="dark"] .toast{background:#2c7a49}
 .toast.show{opacity:1}
 /* top bar + side menu */
 .topbar{position:sticky;top:0;z-index:25;background:var(--card);border-bottom:1px solid var(--line);
@@ -194,7 +216,17 @@ footer a{color:var(--green);font-weight:700}
 .topbar .when{color:var(--muted);font-weight:700;font-size:15px}
 .topbar .basketlink{margin-inline-start:auto;text-decoration:none;background:var(--orange);color:#fff;
   font-weight:900;border-radius:14px;padding:10px 16px;min-height:48px;display:inline-flex;align-items:center}
-@media(max-width:560px){.topbar .when{display:none}.topbar .basketlink{padding:10px 12px}}
+.themebtn{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;min-height:48px;
+  border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;
+  padding:9px 16px;font-size:16px;font-weight:900}
+.themebtn svg{width:23px;height:23px;flex:none}
+.themebtn .ic-moon{color:#3b4a8f}
+.themebtn .ic-sun{color:#e8a317;display:none}
+:root[data-theme="dark"] .themebtn .ic-moon{display:none}
+:root[data-theme="dark"] .themebtn .ic-sun{display:block}
+.topbar .basketlink{margin-inline-start:0}
+@media(max-width:560px){.topbar .when{display:none}.topbar .basketlink{padding:10px 12px}
+  .themebtn{padding:9px 12px}.themebtn .theme-label{display:none}}
 .overlay{position:fixed;inset:0;background:rgba(20,30,16,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
 .overlay.open{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(340px,88vw);z-index:41;background:var(--card);
@@ -273,8 +305,10 @@ section,.shop,.cheap{scroll-margin-top:76px}
   border-radius:999px;padding:9px 16px;font-size:15.5px;font-weight:800;min-height:46px;
   box-shadow:0 6px 20px rgba(36,80,110,.22);backdrop-filter:blur(4px)}
 .winter-sound.on{background:#24506e;color:#fff;border-color:#24506e}
-@media(prefers-color-scheme:dark){.winter-sound{background:rgba(32,42,52,.92);color:#cfe8fa;border-color:#3d5a73}
-  .winter-sound.on{background:#cfe8fa;color:#17344a}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .winter-sound{background:rgba(32,42,52,.92);color:#cfe8fa;border-color:#3d5a73}
+  :root:not([data-theme="light"]) .winter-sound.on{background:#cfe8fa;color:#17344a}}
+:root[data-theme="dark"] .winter-sound{background:rgba(32,42,52,.92);color:#cfe8fa;border-color:#3d5a73}
+:root[data-theme="dark"] .winter-sound.on{background:#cfe8fa;color:#17344a}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.toast,.drawer,.overlay{transition:none}#snowCanvas{display:none}}
 </style>
 </head>
@@ -289,6 +323,11 @@ section,.shop,.cheap{scroll-margin-top:76px}
       القايمة الرئيسية
     </button>
     <span class="when">أسعار الجمعة 25 ديسمبر 2026</span>
+    <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="شغّل الوضع الليلي" title="الوضع الليلي / النهاري">
+      <svg class="ic-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
+      <span class="theme-label" id="themeLabel">الليلي</span>
+    </button>
     <a class="basketlink" href="#basket">🧺 سلتي<span class="badge" id="topBadge" hidden>0</span></a>
   </div>
 </div>
@@ -1000,7 +1039,9 @@ renderGrid(); renderBasket(); renderMeals(); renderFeatured(); renderBenefits();
   if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var ctx=canvas.getContext("2d");
   var W=0,H=0,flakes=[],raf=null,last=0;
-  var dark=window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  function isDark(){var t=document.documentElement.dataset.theme;
+    if(t) return t==="dark";
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);}
   function resize(){
     var dpr=Math.min(window.devicePixelRatio||1,2);
     W=window.innerWidth; H=window.innerHeight;
@@ -1023,7 +1064,7 @@ renderGrid(); renderBasket(); renderMeals(); renderFeatured(); renderBenefits();
   }
   function drawStar(f){
     ctx.save(); ctx.translate(f.x,f.y); ctx.rotate(f.rot);
-    ctx.strokeStyle=dark?"rgba(255,255,255,"+f.alpha+")":"rgba(80,140,195,"+(f.alpha*0.9)+")";
+    ctx.strokeStyle=isDark()?"rgba(255,255,255,"+f.alpha+")":"rgba(80,140,195,"+(f.alpha*0.9)+")";
     ctx.lineWidth=1.1; ctx.lineCap="round";
     for(var k=0;k<3;k++){
       var a=k*Math.PI/3, dx=Math.cos(a)*f.r*1.7, dy=Math.sin(a)*f.r*1.7;
@@ -1043,7 +1084,7 @@ renderGrid(); renderBasket(); renderMeals(); renderFeatured(); renderBenefits();
       if(f.star){ var keep=f.x; f.x=x; drawStar(f); f.x=keep; }
       else{
         ctx.beginPath(); ctx.arc(x,f.y,f.r,0,Math.PI*2);
-        ctx.fillStyle=dark?"rgba(255,255,255,"+f.alpha+")":"rgba(95,155,205,"+f.alpha+")";
+        ctx.fillStyle=isDark()?"rgba(255,255,255,"+f.alpha+")":"rgba(95,155,205,"+f.alpha+")";
         ctx.fill();
         ctx.beginPath(); ctx.arc(x,f.y,f.r*0.55,0,Math.PI*2);
         ctx.fillStyle="rgba(255,255,255,"+(f.alpha*0.95)+")"; ctx.fill();
@@ -1121,6 +1162,26 @@ renderGrid(); renderBasket(); renderMeals(); renderFeatured(); renderBenefits();
       btn.textContent="❄️ شغّل صوت الشتا"; btn.classList.remove("on"); btn.setAttribute("aria-pressed","false");
     }
   });
+})();
+</script>
+<script>
+"use strict";
+/* أيقونة الوضع الليلي والنهاري: الصفحة بتبدأ على وضع الجهاز، والزرار بيقلب بينهم */
+(function(){
+  var btn=document.getElementById("themeBtn"), label=document.getElementById("themeLabel");
+  if(!btn) return;
+  function sync(){
+    var dark=document.documentElement.dataset.theme==="dark";
+    btn.setAttribute("aria-pressed",dark?"true":"false");
+    btn.setAttribute("aria-label",dark?"شغّل الوضع النهاري":"شغّل الوضع الليلي");
+    if(label) label.textContent=dark?"النهاري":"الليلي";
+  }
+  btn.addEventListener("click",function(){
+    document.documentElement.dataset.theme=
+      document.documentElement.dataset.theme==="dark"?"light":"dark";
+    sync();
+  });
+  sync();
 })();
 </script>
 </body>
