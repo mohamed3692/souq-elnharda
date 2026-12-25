@@ -391,7 +391,50 @@ section,.shop,.cheap{scroll-margin-top:76px}
 .week{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
 .day{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
 .day b{color:var(--green-d)}.day span{display:block;font-weight:800}.day small{color:var(--muted)}
-@media (prefers-reduced-motion: reduce){.ticker .track{animation:none}}{html{scroll-behavior:auto}.toast,.drawer,.overlay{transition:none}#snowCanvas{display:none}}
+/* الأفكار السبعة + خطة الإطلاق */
+.newgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.invrow{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-top:10px}
+.invrow select,.invrow input,.dealform select,.dealform input,.dealform textarea{
+  width:100%;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);
+  color:var(--ink);font-family:inherit;font-size:16.5px;font-weight:700;min-height:52px}
+.invrow .rmrow{border:2px solid var(--line);background:var(--card);color:var(--red);border-radius:14px;
+  font-weight:900;min-width:48px;min-height:52px}
+@media(max-width:640px){.invrow{grid-template-columns:1fr 1fr}.invrow select{grid-column:1/-1}}
+.invphoto{max-width:100%;max-height:320px;border-radius:16px;display:none;margin-top:12px;border:1px solid var(--line)}
+.filebtn{display:inline-flex;align-items:center;justify-content:center;border:2px dashed var(--green);
+  background:var(--green-soft);color:var(--green-d);border-radius:14px;padding:12px 18px;font-weight:900;min-height:52px;cursor:pointer}
+.progress{height:22px;background:var(--bg);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--orange));transition:width .35s ease}
+.loglist{margin:10px 0;padding:0;list-style:none}
+.loglist li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.loglist li small{display:block;color:var(--muted);font-weight:500;font-size:13.5px}
+.chal-week{font-weight:900;color:var(--green-d);background:var(--green-soft);border-radius:12px;padding:10px 14px;margin:14px 0 0}
+.chal-del{border:2px solid var(--line);background:var(--bg);color:var(--red);border-radius:12px;
+  padding:8px 14px;font-weight:800;font-size:14.5px;min-height:44px}
+#chalReset.confirm{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.emptydeal{border:2px dashed var(--orange);background:var(--orange-soft);border-radius:var(--radius);padding:20px;text-align:center}
+.emptydeal h3{margin:0 0 6px;color:var(--green-d)}
+.planrow{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.planrow:last-child{border-bottom:none}
+.planrow b{color:var(--green-d)}
+@media(max-width:560px){.planrow{grid-template-columns:1fr;gap:2px}}
+.daycard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:15px}
+.daycard h3{margin:0 0 6px;color:var(--green-d);font-size:20px}
+.daycard ul,.checklist{margin:6px 0;padding-inline-start:20px}
+.daycard li,.checklist li{margin:5px 0}
+.metric{background:var(--green-soft);border-radius:16px;padding:16px;text-align:center}
+.metric b{display:block;font-family:"Cairo";font-size:34px;color:var(--green-d);line-height:1.2}
+.metric span{font-weight:800}
+.msgbox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;white-space:pre-wrap;
+  font-size:16px;line-height:1.75;max-height:420px;overflow:auto}
+.choice{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.choice span{background:var(--green);color:#fff;border-radius:999px;padding:9px 16px;font-weight:900}
+.dealform{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.dealform textarea{grid-column:1/-1;min-height:76px;resize:vertical}
+.altcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.altcard h3{margin:0 0 4px;color:var(--green-d)}
+.saveamt{color:var(--green);font-weight:900}
+@media (prefers-reduced-motion: reduce){.ticker .track{animation:none}}{html{scroll-behavior:auto}.toast,.drawer,.overlay{transition:none}#snowCanvas{display:none}.progress i{transition:none}}
 </style>
 </head>
 <body>
@@ -439,6 +482,15 @@ section,.shop,.cheap{scroll-margin-top:76px}
     <a href="#season"><span class="ic">⭐</span><span>إيه في موسمه النهاردة؟<small>أصناف الشتا وسعرها العادل</small></span></a>
     <a href="#week"><span class="ic">🗓️</span><span>جدول أكل الأسبوع<small>7 أيام وقائمة مشتريات واحدة</small></span></a>
     <a href="#report"><span class="ic">📢</span><span>بلّغ عن سعر<small>ساعدنا نخلي الأسعار أقرب للواقع</small></span></a>
+    <p class="dgroup">خدمات التوفير الجديدة</p>
+    <a href="#invoice"><span class="ic">🧾</span><span>فاتورتك اتضحك عليكي فيها؟<small>قارني كل صنف بالسعر العادل</small></span></a>
+    <a href="#alternative"><span class="ic">🔄</span><span>البديل الأرخص<small>نفس الاستخدام تقريبًا وبسعر أقل</small></span></a>
+    <a href="#deals"><span class="ic">🎯</span><span>صياد العروض<small>عروض تجار موثقة بس</small></span></a>
+    <a href="#challenge"><span class="ic">🏆</span><span>تحدي وفّري 100 جنيه<small>تابعي توفير الأسبوع</small></span></a>
+    <a href="#area-index"><span class="ic">📈</span><span>مؤشر الغلاء في منطقتك<small>يظهر لما البيانات تكفي</small></span></a>
+    <a href="#home-basket"><span class="ic">🏠</span><span>اطلبي سلة البيت<small>سلة على قد 200 جنيه واتساب</small></span></a>
+    <a href="#community"><span class="ic">🤝</span><span>مجتمع سوق النهاردة<small>بلاغات أسعار وصور عروض</small></span></a>
+    <a href="#launch"><span class="ic">🚀</span><span>خطة أول 10 زبائن والإطلاق<small>شبرا حول سانت تريزا وبميزانية صفر</small></span></a>
     <a href="#shops"><span class="ic">🏪</span><span>دليل المحلات<small>محلات شبرا وعروضها الموثقة</small></span></a>
     <a href="#shop"><span class="ic">🏪</span><span>عندك محل في شبرا؟<small>اعرضي أسعارك العادلة هنا</small></span></a>
     <a href="#sources"><span class="ic">📰</span><span>المصادر والتنبيه<small>الأسعار جاية منين وبتتحدث إمتى</small></span></a>
@@ -482,6 +534,10 @@ section,.shop,.cheap{scroll-margin-top:76px}
     <a class="svc" href="#shops"><span class="ic">🏪</span><b>دليل المحلات</b><span>محلات موثقة وعروضها</span></a>
     <a class="svc" href="#save"><span class="ic">🔥</span><b>عروض النهاردة</b><span>أرخص الأصناف وتشكيلة على قد فلوسك</span></a>
     <a class="svc" href="#report"><span class="ic">📢</span><b>بلّغي عن سعر</b><span>شفتي سعر في السوق؟ قوليلنا</span></a>
+    <a class="svc" href="#invoice"><span class="ic">🧾</span><b>راجعي فاتورتك</b><span>اتضحك عليكي ولا السعر عادل؟</span></a>
+    <a class="svc" href="#alternative"><span class="ic">🔄</span><b>البديل الأرخص</b><span>بدائل بأسعار النهاردة</span></a>
+    <a class="svc" href="#home-basket"><span class="ic">🏠</span><b>سلة البيت 200 جنيه</b><span>كوّنيها وابعتها واتساب</span></a>
+    <a class="svc" href="#challenge"><span class="ic">🏆</span><b>تحدي وفّري 100</b><span>تابعي توفيرك في الأسبوع</span></a>
   </nav>
   <!-- 1) prices -->
   <section id="prices">
@@ -644,6 +700,140 @@ section,.shop,.cheap{scroll-margin-top:76px}
     </div>
   </section>
 
+  <!-- 1) invoice check: manual entry, photo is only a visual reference -->
+  <section id="invoice">
+    <div class="sec-head"><h2>صوّري فاتورتك واعرفي اتضحك عليكي ولا لأ 🧾</h2><p>راجعي كل صنف بالسعر العادل النهاردة</p></div>
+    <div class="panel">
+      <p><b>بصدق:</b> الصورة هنا بتتعرض قدامك عشان تنقلي منها الأصناف بس، و<b>مش بتتقرأ تلقائيًا ومش بتتبعت لأي مكان</b>. اكتبي كل صنف وكمية اللي اشتريتيها وإجمالي اللي دفعتيه فيه، وهنحسب الفرق عن نطاق السعر العادل الاسترشادي.</p>
+      <label class="filebtn" for="invoicePhoto">📷 اختاري صورة الفاتورة للمراجعة</label>
+      <input id="invoicePhoto" type="file" accept="image/*" hidden>
+      <img class="invphoto" id="invoicePreview" alt="صورة الفاتورة اللي اخترتيها للمراجعة">
+      <div id="invoiceRows"></div>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="invoiceAdd">+ ضيفي صنف من الفاتورة</button>
+        <button class="btn wa" type="button" id="invoiceCalc">احسبي الفرق</button>
+      </div>
+      <div class="resultbox" id="invoiceBox" role="status"></div>
+      <p class="src">الحكم تقريبي: الجودة والحجم والتوصيل ممكن يفرقوا، والسعر العادل نفسه استرشادي. «زيادة واضحة» معناها إن المدفوع أعلى من أعلى النطاق العادل، مش اتهام مؤكد للبائع.</p>
+    </div>
+  </section>
+
+  <!-- 2) cheaper alternative -->
+  <section id="alternative">
+    <div class="sec-head"><h2>البديل الأرخص 🔄</h2><p>لو الصنف غالي النهاردة، شوفي بديل ينفع لنفس الاستخدام تقريبًا</p></div>
+    <div class="panel">
+      <p>البدائل مرتبة من الأرخص حسب <b>متوسط السعر العادل الاسترشادي النهاردة</b> وبنفس وحدة القياس. الطعم والقيمة الغذائية مش متطابقين، فاختاري اللي يناسب أكلك وذوق بيتك.</p>
+      <div class="formrow">
+        <select id="altItem" aria-label="الصنف اللي عايزة بديله"></select>
+        <input id="altQty" type="number" inputmode="decimal" value="1" min="0.25" step="0.25" aria-label="الكمية">
+        <button class="btn wa" type="button" id="altBtn" style="flex:1">هاتي البديل الأرخص</button>
+      </div>
+      <div class="resultbox" id="altBox" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 3) deals hunter: intentionally empty until verified -->
+  <section id="deals">
+    <div class="sec-head"><h2>صياد العروض 🎯</h2><p>عروض تجار حقيقية وموثقة بس</p></div>
+    <div class="emptydeal">
+      <span class="badge2">لسه مفيش عروض موثقة</span>
+      <h3>القسم جاهز، ومش هنحط عرض وهمي</h3>
+      <p>أول عرض هيظهر هنا لما تاجر حقيقي يبعت اسم محله وعنوانه والصنف والسعر وتاريخ انتهاء العرض، ونراجعه. لحد وقتها اعتمدي على أرخص الأصناف والسعر العادل في أسعار النهاردة.</p>
+    </div>
+    <div class="shopgrid">
+      <div class="shopcard"><span class="badge2">مثال لشكل العرض — مش عرض حقيقي</span><h3>اسم الصنف والعرض</h3><p>سعر العرض: — جنيه · بدل السعر العادل الاسترشادي: —</p><p>المحل والعنوان: — · ينتهي في: —</p><p>آخر مراجعة: — · علامة «موثّق» بعد التأكد من المحل والسعر.</p></div>
+      <div class="shopcard"><span class="badge2">للتاجر</span><h3>ابعت عرضك للمراجعة</h3><p>الإدراج في مرحلة الإطلاق مجاني. العرض المدفوع أو المميز مش هيغيّر السعر العادل ولا ترتيب الأسعار.</p></div>
+    </div>
+    <div class="panel">
+      <h3>عندك عرض حقيقي؟ ابعته واتساب للتوثيق</h3>
+      <div class="dealform">
+        <input id="dealShop" type="text" placeholder="اسم المحل" aria-label="اسم المحل">
+        <input id="dealArea" type="text" placeholder="العنوان والمنطقة" aria-label="عنوان المحل">
+        <select id="dealItem" aria-label="صنف العرض"></select>
+        <input id="dealPrice" type="number" inputmode="decimal" min="0" step="0.5" placeholder="سعر العرض بالجنيه" aria-label="سعر العرض">
+        <input id="dealEnd" type="date" aria-label="تاريخ انتهاء العرض">
+        <textarea id="dealNote" placeholder="تفاصيل العرض والكمية أو الحد الأدنى إن وجد" aria-label="تفاصيل العرض"></textarea>
+      </div>
+      <div class="actions"><a class="btn wa" id="dealWa" href="#" target="_blank" rel="noopener">ابعت العرض للمراجعة واتساب</a></div>
+      <p class="src">إرسال العرض مش معناه إنه اتنشر أو اتوثق. هنأكد البيانات مع المحل الأول، وأي عرض منتهي هيتشال.</p>
+    </div>
+  </section>
+
+  <!-- 4) save 100 challenge -->
+  <section id="challenge">
+    <div class="sec-head"><h2>تحدي وفّري 100 جنيه 🏆</h2><p>كل مشوار سوق يقربك من الهدف</p></div>
+    <div class="panel">
+      <p>اكتبي كنت هتدفعي كام قبل المقارنة أو البديل الأرخص، ودفعتي كام فعلًا. هنحسب التوفير ونجمعه في متابعة الأسبوع دي. <b>سجل التوفير وتاريخ بدء الأسبوع بيتحفظوا على المتصفح ده</b>، فهتلاقيهم زي ما هما لما ترجعي للموقع من نفس الموبايل والمتصفح. لو غيّرتي الموبايل أو مسحتي بيانات المتصفح السجل هيروح، فابعتي ملخص الأسبوع واتساب لنفسك نسخة احتياطية.</p>
+      <p class="chal-week" id="chalWeek" role="status"></p>
+      <div class="formrow">
+        <input id="chalLabel" type="text" placeholder="مشوار إيه؟ مثال: خضار الثلاثاء" aria-label="اسم مشوار السوق">
+        <input id="chalBefore" type="number" inputmode="decimal" min="0" step="1" placeholder="كنت هادفع كام؟" aria-label="المبلغ قبل التوفير">
+        <input id="chalAfter" type="number" inputmode="decimal" min="0" step="1" placeholder="دفعت كام فعلًا؟" aria-label="المبلغ المدفوع فعلًا">
+        <button class="btn wa" type="button" id="chalAdd" style="flex:1">ضيفي التوفير</button>
+      </div>
+      <div class="progress" aria-label="تقدم تحدي توفير 100 جنيه"><i id="chalBar"></i></div>
+      <p id="chalSummary" style="font-weight:900;color:var(--green-d)">لسه 0 من 100 جنيه. أول توفير هيبدأ التحدي.</p>
+      <ul class="loglist" id="chalLog"></ul>
+      <div class="actions">
+        <a class="btn wa" id="chalWa" href="#" target="_blank" rel="noopener">ابعتي ملخص الأسبوع واتساب</a>
+        <button class="btn ghost" type="button" id="chalCopy">انسخي الملخص</button>
+        <button class="btn ghost" type="button" id="chalReset">ابدئي أسبوع جديد</button>
+      </div>
+      <p class="src">أسرع طرق التوفير النهاردة: قارني قبل الشراء، بدّلي الغالي ببديل أرخص، وخدي من أصناف الموسم. التوفير الحقيقي هو الفرق اللي ما دفعتيهوش فعلًا.</p>
+    </div>
+  </section>
+
+  <!-- 5) area inflation index: baseline only until enough dated data -->
+  <section id="area-index">
+    <div class="sec-head"><h2>مؤشر الغلاء في منطقتك 📈</h2><p>هيظهر لما البيانات تكفي، من غير اختراع</p></div>
+    <div class="panel">
+      <span class="badge2">المؤشر لسه مش متاح</span>
+      <h3 style="margin-top:10px">عندنا خط أساس النهاردة، ولسه مفيش أسبوع تاني للمقارنة</h3>
+      <p>المؤشر محتاج أسعار أيام مختلفة وبلاغات منطقة كفاية عشان نقول الأسعار طلعت أو نزلت بنسبة حقيقية. أول ما تتجمع بيانات أسبوعين على الأقل وبلاغات محلية قابلة للمراجعة، هنعرض التغير هنا مع تاريخه وعدد البلاغات.</p>
+      <div class="resultbox show" id="indexBox">جاري حساب سلة الأساس من أسعار النهاردة…</div>
+      <div class="actions"><a class="btn ghost" href="#community">ساعدي ببلاغ سعر من منطقتك</a></div>
+    </div>
+  </section>
+
+  <!-- 6) home basket by budget -->
+  <section id="home-basket">
+    <div class="sec-head"><h2>اطلبي سلة البيت 🏠</h2><p>سلة متوازنة على قد ميزانيتك، تبدأ من 200 جنيه</p></div>
+    <div class="panel">
+      <p>هنكوّن سلة خضار وفاكهة وبروتين وسلع أساسية بأسعار النهاردة من غير ما نعدي الميزانية. لسه مفيش محل متعاقد للتوصيل، فإرسال واتساب بيفتح لك اختيار الشخص أو المحل اللي تبعتي له، أو تبعتيها لنا نساعدك تلاقي محل في شبرا.</p>
+      <div class="formrow">
+        <input id="homeBudget" type="number" inputmode="numeric" value="200" min="50" step="10" aria-label="ميزانية سلة البيت">
+        <button class="btn wa" type="button" id="homeBtn" style="flex:1">كوّني سلة البيت</button>
+      </div>
+      <div class="presets" aria-label="ميزانيات سلة البيت">
+        <button type="button" data-home-b="100">100 جنيه</button>
+        <button type="button" data-home-b="200">200 جنيه</button>
+        <button type="button" data-home-b="300">300 جنيه</button>
+        <button type="button" data-home-b="500">500 جنيه</button>
+      </div>
+      <div class="resultbox" id="homeBox" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 7) community reports -->
+  <section id="community">
+    <div class="sec-head"><h2>مجتمع سوق النهاردة 🤝</h2><p>الناس تساعد بعضها بأسعار السوق وصور العروض</p></div>
+    <div class="panel">
+      <p>شفتي سعر حقيقي أو عرض في محل؟ ابعتي البلاغ واتساب، وبعد ما تفتح المحادثة <b>ارفقي صورة العرض أو السعر بنفسك</b>؛ رابط واتساب ما يقدرش يرفق الصورة تلقائيًا. البلاغات <b>غير موثقة</b> لحد ما نراجعها ونقارنها ببلاغات تانية، ومش هننشر اسمك أو رقمك.</p>
+      <div class="dealform">
+        <select id="commItem" aria-label="صنف بلاغ المجتمع"></select>
+        <input id="commPrice" type="number" inputmode="decimal" min="0" step="0.5" placeholder="السعر اللي شفتيه بالجنيه" aria-label="السعر المشاهد">
+        <input id="commShop" type="text" placeholder="اسم المحل أو السوق" aria-label="اسم المحل أو السوق">
+        <input id="commArea" type="text" placeholder="المنطقة" aria-label="منطقة البلاغ">
+        <textarea id="commNote" placeholder="أي تفاصيل: الجودة، الكمية، العرض بينتهي إمتى؟" aria-label="تفاصيل بلاغ المجتمع"></textarea>
+      </div>
+      <div class="actions">
+        <a class="btn wa" id="commWa" href="#" target="_blank" rel="noopener">ابعت البلاغ وارفقي الصورة واتساب</a>
+        <button class="btn ghost" type="button" id="commCopy">انسخي البلاغ</button>
+      </div>
+      <p class="src">لأمانك: صوّري السعر أو العرض بس، من غير وشوش ناس أو نمر عربيات أو بيانات شخصية. السعر المُبلّغ عنه لوحده مش سعر موثق.</p>
+    </div>
+  </section>
+
   <section id="shops">
     <div class="sec-head"><h2>دليل محلات شبرا 🏪</h2><p>اسم المحل وعنوانه وخريطته وواتسابه وقائمة أسعاره وعروضه — بعد التحقق بس</p></div>
     <div class="shopgrid">
@@ -666,11 +856,186 @@ section,.shop,.cheap{scroll-margin-top:76px}
   <div class="shop" id="shop">
     <h2>عندك محل خضار أو جزارة في شبرا؟</h2>
     <p>خلي ستات البيوت في شبرا يعرفوا إن أسعارك عادلة. محلك يظهر هنا بسعره الموثق، والزبونة تيجي لك وهي واثقة.</p>
-    <p><b>أول أسبوع مجاني</b> للتجربة، وبعدها اشتراك شهري بسيط. من غير أي التزام لو مجابش زبائن.</p>
+    <p><b>أول شهر مجاني</b> في الإطلاق، و<b>من غير عمولة على الطلبات في شهر الإطلاق</b>. بعد الشهر الأول أي اشتراك أو عمولة بيكون باتفاق واضح قبلها، ومن غير أي التزام لو مجابش زبائن.</p>
     <p><b>إزاي الموقع بيكسب؟</b> اشتراكات التجار للظهور المميز، إعلانات محلات، إبراز عروض مميزة، وعمولة متفق عليها على طلبات الشراء. ووعدنا: <b>الإعلان المدفوع عمره ما هيغيّر السعر العادل ولا ترتيب الأسعار</b> — المصداقية هي رأس مالنا.</p>
     <p>خطة التطوير: تحسين الشكل والبحث ← بلاغات الأسعار ومقارنة المناطق وتوثيق المحلات ← دليل على الخريطة وطلب من أقرب محل وعروض يومية ← تنبيهات انخفاض الأسعار وجدول أسبوعي والتوسع بره شبرا.</p>
     <a class="btn" href="https://wa.me/201284868100?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B5%D8%A7%D8%AD%D8%A8%20%D9%85%D8%AD%D9%84%20%D9%81%D9%8A%20%D8%B4%D8%A8%D8%B1%D8%A7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%C2%AB%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%B3%D9%88%D9%82%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1%D8%AF%D8%A9%C2%BB" target="_blank" rel="noopener">كلمنا واتساب: 01284868100</a>
   </div>
+
+  <!-- launch strategy: targets and plan, not current coverage -->
+  <section id="launch">
+    <div class="sec-head"><h2>خطة الإطلاق: أول 10 زبائن ثم 100 مستخدم و10 محلات 🚀</h2><p>30 يوم، ميزانية إعلانات صفر، وثقة قبل الانتشار</p></div>
+
+    <div class="panel">
+      <h3>اختيارات البدء المعتمدة</h3>
+      <div class="choice" aria-label="اختيارات البدء">
+        <span>📍 شبرا حول سانت تريزا</span><span>👥 المستهلكين والتجار معًا</span><span>💸 ميزانية تسويق صفر</span>
+      </div>
+      <p style="margin-top:12px">دي نقطة الانطلاق، مش ادعاء تغطية حالية. لحد دلوقتي <b>مفيش محلات موثقة ولا عروض موثقة معروضة في الصفحة</b>، وعدد المستخدمين الحقيقيين لازم يتحسب من الزيارات والرسائل الفعلية، مش من التوقعات. الأولوية دلوقتي للزبون والبيانات الحقيقية، مش نزود أقسام وخلاص.</p>
+      <div class="newgrid">
+        <div class="metric"><b>10</b><span>أول زبائن حقيقيين</span></div>
+        <div class="metric"><b>100</b><span>هدف مستخدمين في 30 يوم</span></div>
+        <div class="metric"><b>10</b><span>هدف محلات متعاونة في 30 يوم</span></div>
+        <div class="metric"><b>0 جنيه</b><span>ميزانية إعلانات</span></div>
+      </div>
+      <p class="src">كل الأرقام اللي جاية أهداف تشغيل للتجربة والقياس، مش وعود ولا توقعات مضمونة.</p>
+    </div>
+
+    <div class="panel">
+      <h3>أول 10 زبائن: نجيبهم منين؟</h3>
+      <div class="planrow"><b>أول 3 زبائن</b><span>الأهل والمعارف والجيران حوالين سانت تريزا. كل واحد يجرب البحث وسلة السوق ويراجع فاتورة أو يقارن سعر، ونطلب ملاحظة واحدة صريحة.</span></div>
+      <div class="planrow"><b>الزبون 4 و5</b><span>سيدات البيوت في مجموعات المنطقة، برسالة أسعار مفيدة مش إعلان، وسؤال: إيه الصنف اللي عايزين سعره بكرة؟</span></div>
+      <div class="planrow"><b>الزبون 6 و7</b><span>رواد محلات الخضار والفاكهة. نزور 5 محلات، نعرض إدراج المحل مجانًا أول شهر ومن غير عمولة في شهر الإطلاق، مقابل أسعار وعروض محدثة قابلة للمراجعة.</span></div>
+      <div class="planrow"><b>الزبون 8 و9</b><span>مجموعات فيسبوك المحلية في شبرا، بمحتوى يومي: أرخص أصناف النهاردة وسلة اقتصادية، مع رابط الموقع في آخر المنشور.</span></div>
+      <div class="planrow"><b>الزبون 10</b><span>من ترشيح مستخدم جرب الموقع فعلًا وشارك رسالة «رشّح صديقك» مع 3 أشخاص مهتمين بالسوق.</span></div>
+      <p><b>الحركة الأهم:</b> النزول للسوق بنفسنا. التاجر يكسب وسيلة وصول لزبائن جدد، والمستهلك يكسب أسعار أقرب للواقع، وإحنا نكسب بيانات حقيقية بدل التخمين.</p>
+    </div>
+
+    <div class="panel">
+      <h3>خطة أول 7 أيام للإطلاق</h3>
+      <div class="newgrid">
+        <div class="daycard"><h3>اليوم 1: الاختبار</h3><ul><li>اختبار الموقع على الموبايل وكل الأزرار.</li><li>التأكد من البحث والصور والليلي/النهاري.</li><li>تجهيز صور واضحة للخدمات.</li></ul></div>
+        <div class="daycard"><h3>اليوم 2: المحلات</h3><ul><li>زيارة أو التواصل مع 5 محلات حول سانت تريزا.</li><li>عرض الإدراج المجاني أول شهر.</li><li>جمع أسعار أصناف حقيقية بتاريخها.</li></ul></div>
+        <div class="daycard"><h3>اليوم 3: أول نشر</h3><ul><li>نشر أسعار مفيدة في مجموعات المنطقة.</li><li>إرسال الرابط لـ10 أشخاص مناسبين.</li><li>طلب تجربة وملاحظة من كل واحد.</li></ul></div>
+        <div class="daycard"><h3>اليوم 4: المحتوى</h3><ul><li>مقارنة أسعار 3 أصناف من بيانات النهاردة.</li><li>فيديو قصير 20 ثانية عن سعر صنف.</li><li>جمع أول ملاحظات المستخدمين.</li></ul></div>
+        <div class="daycard"><h3>اليوم 5: التوثيق</h3><ul><li>إضافة أول محلات متعاونة بعد المراجعة.</li><li>نشر عروض حقيقية بس، بتاريخ انتهاء.</li><li>تشجيع مشاركة الرابط مع الجيران.</li></ul></div>
+        <div class="daycard"><h3>اليوم 6: الاستماع</h3><ul><li>فيديو قصير جديد عن بديل أرخص.</li><li>التواصل مع 10 مستخدمين محتملين.</li><li>سؤال الناس: إيه الخدمة اللي محتاجينها؟</li></ul></div>
+        <div class="daycard"><h3>اليوم 7: القياس</h3><ul><li>حساب الزوار والمستخدمين الفعليين.</li><li>معرفة أكثر خدمة جذبت الناس.</li><li>تحديد تطوير الأسبوع اللي بعده.</li></ul></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>هدف 30 يوم: 100 مستخدم و10 محلات من غير إعلانات</h3>
+      <p>التوزيع المستهدف للمحلات العشرة بنهاية الشهر، <b>لو شروط التوسع اتحققت</b>، هو: القاهرة 3، الجيزة 2، القليوبية 2، إسكندرية 3. ده هدف توزيع، مش محلات موجودة دلوقتي، ومش هنفتح منطقة قبل ما يبقى فيها محل متعاون ومراسل سوق يراجع الأسعار.</p>
+      <h3 style="margin-top:18px">مراحل التوسع في مصر</h3>
+      <div class="planrow"><b>المرحلة 1</b><span><b>القاهرة والجيزة:</b> البداية شبرا حول سانت تريزا، ثم أحياء قريبة ومحلات ومراسلين موثوقين.</span></div>
+      <div class="planrow"><b>المرحلة 2</b><span><b>القليوبية وإسكندرية:</b> بعد ثبات الأسعار اليومية ووجود محلات ومراسلين في كل منطقة.</span></div>
+      <div class="planrow"><b>المرحلة 3</b><span><b>الدلتا:</b> مدينة مدينة حسب المحلات والمراسلين، مش خريطة واسعة ببيانات ضعيفة.</span></div>
+      <div class="planrow"><b>المرحلة 4</b><span><b>باقي مصر:</b> بعد ما نموذج التوثيق والمتابعة يثبت إنه شغال في المناطق الأولى.</span></div>
+    </div>
+
+    <div class="panel">
+      <h3>قنوات النشر المجانية وتوزيع الجهد المستهدف</h3>
+      <div class="newgrid">
+        <div class="metric"><b>45%</b><span>فيسبوك: مجموعات شبرا والمناطق المحلية</span></div>
+        <div class="metric"><b>25%</b><span>واتساب: قائمة أسعار يومية وترشيحات</span></div>
+        <div class="metric"><b>20%</b><span>تيك توك: فيديوهات أسعار قصيرة</span></div>
+        <div class="metric"><b>10%</b><span>يوتيوب: شورتس وشرح الخدمات</span></div>
+      </div>
+      <p style="margin-top:12px">النسب دي توزيع جهد وهدف لاكتساب المستخدمين، مش نتيجة مضمونة. المحتوى نفسه في كل قناة: أرخص 5 أصناف، سلة اقتصادية، بديل أرخص، ومراجعة فاتورة، مع رابط الموقع. عند المحلات المتعاونة نحط ملصق QR صغير: «امسح الكود واعرف أسعار السوق»، ونطلب من كل مستخدم يرشح الموقع لـ3 أشخاص.</p>
+    </div>
+
+    <div class="panel">
+      <h3>حملة 30 يوم: «سوق النهاردة.. هنوفّر لك فلوسك»</h3>
+      <p>كل يوم محتوى واحد مفيد على الأقل، وكل أسبوع تقرير توفير مبني على أسعار موثقة ومقارنة عادلة. «أغلى 3 أصناف مقارنة بالأسبوع اللي فات» ما تتنشرش غير لما بيانات الأسبوعين تبقى موجودة فعلًا.</p>
+      <div class="newgrid">
+        <div class="daycard"><h3>الأسبوع 1: الإطلاق والثقة</h3><ul class="checklist"><li>يوم 1: اختبار الموقع ودعوة أول 3.</li><li>يوم 2: زيارة 5 محلات.</li><li>يوم 3: أول منشور أسعار في مجموعات شبرا.</li><li>يوم 4: فيديو «قبل ما تشتري الطماطم».</li><li>يوم 5: توثيق أول محل وعرض حقيقي إن وجد.</li><li>يوم 6: سؤال الجمهور عن الخدمة المطلوبة.</li><li>يوم 7: تقرير أسبوعي وقياس أول 10.</li></ul></div>
+        <div class="daycard"><h3>الأسبوع 2: العادة اليومية</h3><ul class="checklist"><li>يوم 8: أرخص 5 أصناف النهاردة.</li><li>يوم 9: بديل أرخص لصنف غالي.</li><li>يوم 10: سلة بيت بـ200 جنيه.</li><li>يوم 11: مراجعة فاتورة كمثال بإذن صاحبها.</li><li>يوم 12: بلاغات مجتمع ومراجعتها.</li><li>يوم 13: زيارة محلات جديدة في القاهرة والجيزة.</li><li>يوم 14: تقرير توفير الأسبوع وترشيح صديق.</li></ul></div>
+        <div class="daycard"><h3>الأسبوع 3: المحلات والمراسلون</h3><ul class="checklist"><li>يوم 15: تجنيد مراسل سوق لكل منطقة نشطة.</li><li>يوم 16: مقارنة محلين موثقين إن وجدا.</li><li>يوم 17: تحدي وفّري 100 جنيه.</li><li>يوم 18: فيديو من سوق حقيقي بإذن المحل.</li><li>يوم 19: متابعة محلات القليوبية وإسكندرية المستهدفة.</li><li>يوم 20: أسئلة وأجوبة عن السعر العادل.</li><li>يوم 21: تقرير أسبوعي وتحديث مؤشرات النجاح.</li></ul></div>
+        <div class="daycard"><h3>الأسبوع 4: التثبيت والتوسع المشروط</h3><ul class="checklist"><li>يوم 22: أفضل سلة اقتصادية في الشهر.</li><li>يوم 23: قصص توفير حقيقية بإذن أصحابها.</li><li>يوم 24: إكمال محلات الهدف العشرة إن أمكن.</li><li>يوم 25: تدريب المراسلين على التوثيق.</li><li>يوم 26: حملة ترشيح صديق أخيرة.</li><li>يوم 27: مراجعة جودة الأسعار والبلاغات.</li><li>يوم 28: تقرير 30 يوم وقرار التوسع أو التثبيت.</li><li>يوم 29–30: احتياطي للمتابعة وإغلاق الشهر.</li></ul></div>
+      </div>
+      <h3 style="margin-top:18px">جدول المحتوى الأسبوعي</h3>
+      <div class="planrow"><b>السبت</b><span>أرخص 5 أصناف + سلة الأسبوع الاقتصادية.</span></div>
+      <div class="planrow"><b>الأحد</b><span>بديل أرخص لصنف غالي، بحساب التوفير.</span></div>
+      <div class="planrow"><b>الاثنين</b><span>راجعي فاتورتك: مثال حقيقي بإذن صاحبه أو شرح الطريقة.</span></div>
+      <div class="planrow"><b>الثلاثاء</b><span>عرض محل موثق، أو «لسه مفيش عرض موثق» بصدق.</span></div>
+      <div class="planrow"><b>الأربعاء</b><span>سلة بيت حسب ميزانية 200 جنيه.</span></div>
+      <div class="planrow"><b>الخميس</b><span>بلاغات المجتمع بعد المراجعة، مع توضيح غير الموثق.</span></div>
+      <div class="planrow"><b>الجمعة</b><span>تقرير الأسبوع: أكثر خدمة استُخدمت، ومقدار التوفير الموثق إن وجد.</span></div>
+    </div>
+
+    <div class="panel">
+      <h3>لوحة مؤشرات النجاح KPI — أهداف بداية</h3>
+      <div class="newgrid">
+        <div class="metric"><b>100</b><span>مستخدمون حقيقيون في 30 يوم</span></div>
+        <div class="metric"><b>10</b><span>محلات متعاونة وموثقة</span></div>
+        <div class="metric"><b>30</b><span>مستخدمون عائدون أسبوعيًا</span></div>
+        <div class="metric"><b>30 صنفًا</b><span>أسعار محلية موثقة</span></div>
+        <div class="metric"><b>50</b><span>بلاغات أسعار قابلة للمراجعة</span></div>
+        <div class="metric"><b>20</b><span>سلال أو فواتير اتحسبت فعليًا</span></div>
+      </div>
+      <p style="margin-top:12px">القياس الصح مش عدد فتحات الصفحة بس: مين دخل، استخدم إيه، رجع تاني ولا لأ، وكم بلاغ اتوثق. ممكن نستخدم Google Analytics أو إحصاء بسيط للرسائل والطلبات، ونراجع الأرقام كل أسبوع قبل أي توسع.</p>
+    </div>
+
+    <div class="panel">
+      <h3>شبكة مراسلي السوق</h3>
+      <p>كل منطقة نشطة محتاجة مراسل سوق يعرف محلاتها: يبعت السعر والمحل والمنطقة والتاريخ وصورة السعر أو العرض، ويراجع الانتهاء. البلاغ يفضل <b>غير موثق</b> لحد ما يتقارن ببلاغ تاني أو تأكيد من المحل. مفيش وعد بأجر أو عمولة للمراسل قبل اتفاق مكتوب واضح، ومفيش نشر لبياناته الشخصية.</p>
+      <div class="actions"><a class="btn wa" href="https://wa.me/201284868100?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D9%82%D9%89%20%D9%85%D8%B1%D8%A7%D8%B3%D9%84%20%D8%B3%D9%88%D9%82%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B7%D9%82%D8%AA%D9%8A%20%D9%84%D8%B3%D9%88%D9%82%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1%D8%AF%D8%A9" target="_blank" rel="noopener">انضم كمراسل سوق واتساب</a></div>
+    </div>
+
+    <div class="panel">
+      <h3>3 أسرار تشغيل، والترتيب الاستراتيجي</h3>
+      <ol class="checklist">
+        <li><b>ابدأ صغير واكسب الثقة:</b> حي واحد ومحلات حقيقية وبيانات موثقة أهم من خريطة مصر كلها بأسعار ضعيفة.</li>
+        <li><b>العادة اليومية قبل الانتشار:</b> سبب يخلي الست تفتح الموقع قبل كل نزولة سوق: أرخص صنف، بديل، فاتورة، وسلة.</li>
+        <li><b>الطرفين معًا:</b> المستهلك يجيب بلاغات وطلب، والتاجر يجيب أسعار وعروض؛ لو طرف وقع، الخدمة تضعف.</li>
+      </ol>
+      <p><b>الترتيب:</b> أسعار موثوقة ← أول 10 مستخدمين ← أول محلات موثقة ← عادة يومية ومراسلون ← 100 مستخدم و10 محلات ← توسع مرحلي ← دخل من اشتراكات أو إبراز عروض باتفاق، من غير ما الإعلان يغيّر السعر العادل أو الترتيب.</p>
+    </div>
+
+    <div class="panel">
+      <h3>رسالة جاهزة للمستهلك</h3>
+      <div class="msgbox" id="consumerMsg">🧺 قبل ما تنزل السوق وتشتري، اعرف الأسعار الأول!
+
+بتشتري خضار وفاكهة ومش عارف السعر اللي قالهولك عادل ولا غالي؟
+
+علشان كده عملنا لكم «سوق النهاردة» ❤️
+
+من خلال الموقع تقدر:
+✅ تعرف أسعار الخضار والفاكهة.
+✅ تقارن السعر اللي البائع قالهولك.
+✅ تراجع فاتورتك وتعرف الفرق.
+✅ تلاقي بديل أرخص وتكوّن سلة بيت بـ200 جنيه.
+✅ توفر في ميزانية بيتك.
+
+هدفنا إن كل أسرة تشتري بذكاء وتعرف فلوسها بتروح فين.
+
+جرب الموقع مجاناً وشاركنا رأيك:
+https://mohamed3692.github.io/souq-elnharda/
+
+سوق النهاردة.. اعرف السعر قبل ما تشتري.</div>
+      <div class="actions">
+        <button class="btn ghost" type="button" data-copy-msg="consumerMsg">انسخ رسالة المستهلك</button>
+        <a class="btn wa" id="consumerWa" href="#" target="_blank" rel="noopener">ابعتها واتساب</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>رسالة جاهزة للتاجر</h3>
+      <div class="msgbox" id="traderMsg">السلام عليكم 🌹
+
+إحنا بنطلق خدمة جديدة اسمها «سوق النهاردة»، وهي منصة لمساعدة المواطنين في معرفة أسعار الخضار والفاكهة ومقارنة الأسعار.
+
+حابين نضيف محلكم في دليل المحلات بالموقع مجاناً في أول شهر من الإطلاق، ومن غير عمولة على الطلبات في شهر الإطلاق.
+
+هنساعد العملاء يتعرفوا على محلكم وعروضكم، وده ممكن يفتح لكم باب زبائن جدد. كل اللي محتاجينه منكم أسعار وعروض محدثة نقدر نراجعها ونكتب تاريخها وتاريخ انتهاء العرض.
+
+لو مهتمين، يسعدنا نتواصل معاكم ونعرف تفاصيل المحل والأسعار والعروض.
+
+شوفوا الموقع:
+https://mohamed3692.github.io/souq-elnharda/
+
+تحياتنا 🌹</div>
+      <div class="actions">
+        <button class="btn ghost" type="button" data-copy-msg="traderMsg">انسخ رسالة التاجر</button>
+        <a class="btn wa" id="traderWa" href="#" target="_blank" rel="noopener">ابعتها واتساب</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>رسالة رشّح صديقك</h3>
+      <div class="msgbox" id="referralMsg">أنا جربت «سوق النهاردة» قبل ما أنزل أشتري، وعرفت السعر العادل وقارنت اللي البائع قالهولي.
+
+جربه قبل نزولة السوق الجاية، وراجعي فاتورتك أو كوّني سلة بيت على قد ميزانيتك:
+https://mohamed3692.github.io/souq-elnharda/
+
+سوق النهاردة.. اعرف السعر قبل ما تشتري.</div>
+      <div class="actions">
+        <button class="btn ghost" type="button" data-copy-msg="referralMsg">انسخ رسالة الترشيح</button>
+        <a class="btn wa" id="referralWa" href="#" target="_blank" rel="noopener">شاركها واتساب</a>
+      </div>
+    </div>
+  </section>
 
   <div class="note" id="sources">
     <b>خدي بالك:</b> الأسعار دي كلها <b>استرشادية</b> بتاريخ الجمعة 25 ديسمبر 2026، وبتتغير كل يوم حسب العرض والطلب. أسعار الخضار والفاكهة والسمك دي <b>جملة سوق العبور</b>، وأسعار الفراخ فيها سعر بورصة وسعر سوق (والفراخ البلدي منشورة بنطاقها 100–100.5 جنيه)، واللحوم بأسعارها المنشورة والكندوز والضاني مكتوب جنبهما <b>متوسط بوابة أسعار مجلس الوزراء ونطاقه</b>. السعر العادل للخضار والفاكهة تقديري: متوسط سعر الجملة زائد هامش نقل وتجزئة حوالي 55% (معروض كنطاق من 10% أقل لـ15% أعلى)، ومش سعر رسمي، وبيختلف حسب الجودة والمنطقة والموسم. الفراخ والبيض بأسعار السوق/المستهلك المنشورة، واللحمة والسمك بأسعارهما المنشورة (والكندوز والضاني بمتوسطهما المنشور). لو لقيتي أرخص من كده يبقى كسبتي، ولو البائع قال أعلى بكتير من السعر العادل، فاصلي أو شوفي غيره.</div>
@@ -1727,6 +2092,381 @@ $("weekBtn").addEventListener("click",function(){
    WEEK_MEALS.map(function(m,i){return days[i]+": "+m.name;}).join("\n")+
    "\n\nقائمة المشتريات:\n"+Object.keys(shop).map(function(n){return "• "+n+": "+(Math.round(shop[n]*100)/100)+" كيلو";}).join("\n"))+
    '">ابعت الجدول واتساب</a></div>';
+});
+})();
+</script>
+<script>
+"use strict";
+/* الأفكار السبعة وخطة الإطلاق — كل الحسابات من أسعار النهاردة المعروضة،
+   والعروض والمؤشر ما بيظهروش غير ببيانات حقيقية موثقة. */
+(function(){
+var OWNER="201284868100";
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function itemOptions(selId){
+  return ITEMS.map(function(it){
+    return '<option value="'+it.id+'"'+(it.id===selId?' selected':'')+'>'+esc(it.name)+' (العادل '+fairText(it)+' ج/'+it.unit+')</option>';
+  }).join("");
+}
+function copyText(txt,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){showToast(msg);},
+      function(){showToast("النسخ مش متاح هنا، ابعتيها واتساب");});
+  } else showToast("النسخ مش متاح هنا، ابعتيها واتساب");
+}
+
+/* 1) مراجعة الفاتورة يدويًا */
+var invoiceRows=$("invoiceRows");
+function addInvoiceRow(id){
+  var row=document.createElement("div");
+  row.className="invrow";
+  row.innerHTML='<select aria-label="صنف الفاتورة">'+itemOptions(id||"tomato")+'</select>'
+    +'<input type="number" inputmode="decimal" min="0" step="0.25" placeholder="الكمية" aria-label="كمية الصنف">'
+    +'<input type="number" inputmode="decimal" min="0" step="0.5" placeholder="دفعتي كام إجمالًا؟" aria-label="إجمالي المدفوع في الصنف">'
+    +'<button type="button" class="rmrow" aria-label="شيلي الصنف">✕</button>';
+  row.querySelector(".rmrow").addEventListener("click",function(){row.remove();});
+  invoiceRows.appendChild(row);
+}
+addInvoiceRow("tomato"); addInvoiceRow("potato"); addInvoiceRow("zucchini");
+$("invoiceAdd").addEventListener("click",function(){addInvoiceRow("tomato");});
+$("invoicePhoto").addEventListener("change",function(){
+  var file=this.files&&this.files[0], img=$("invoicePreview");
+  if(!file){img.style.display="none";return;}
+  img.src=URL.createObjectURL(file); img.style.display="block";
+  showToast("الصورة قدامك للمراجعة بس، انقلي الأصناف يدويًا");
+});
+$("invoiceCalc").addEventListener("click",function(){
+  var rows=Array.prototype.slice.call(invoiceRows.querySelectorAll(".invrow"));
+  var lines=[],paidTotal=0,loTotal=0,hiTotal=0,midTotal=0,valid=0;
+  rows.forEach(function(row){
+    var inputs=row.querySelectorAll("input");
+    var it=byId[row.querySelector("select").value];
+    var qty=parseFloat(inputs[0].value), paid=parseFloat(inputs[1].value);
+    if(!it||!(qty>0)||!(paid>0)) return;
+    valid++;
+    var lo=it.fair[0]*qty, hi=it.fair[1]*qty, mid=it.fairMid*qty;
+    paidTotal+=paid; loTotal+=lo; hiTotal+=hi; midTotal+=mid;
+    var verdict, diff=paid-mid;
+    if(paid<=hi) verdict="✅ في النطاق العادل أو أرخص";
+    else if(paid<=hi*1.15) verdict="⚠️ أعلى شوية من أعلى العادل";
+    else verdict="❌ زيادة واضحة عن أعلى العادل";
+    lines.push("<li><b>"+esc(it.name)+"</b> "+qtyLabel(it,qty)+": دفعتي "+money(paid)+" جنيه، العادل الاسترشادي "+money(lo)+"–"+money(hi)+" جنيه، الفرق عن المتوسط "+(diff>=0?"+":"−")+money(Math.abs(diff))+" جنيه. "+verdict+"</li>");
+  });
+  var box=$("invoiceBox"); box.className="resultbox show";
+  if(!valid){box.textContent="اكتبي صنف واحد على الأقل: الكمية وإجمالي اللي دفعتيه فيه.";return;}
+  var totalDiff=paidTotal-midTotal;
+  var head=paidTotal<=hiTotal
+    ? "✅ إجمالي فاتورتك في النطاق العادل الاسترشادي أو أرخص منه."
+    : (paidTotal<=hiTotal*1.15
+      ? "⚠️ إجمالي فاتورتك أعلى شوية من أعلى النطاق العادل."
+      : "❌ إجمالي فاتورتك فيه زيادة واضحة عن أعلى النطاق العادل، راجعي الأصناف اللي تحت.");
+  box.innerHTML="<b>"+head+"</b><ul>"+lines.join("")+"</ul>"
+    +"<p>إجمالي المدفوع: <b>"+money(paidTotal)+" جنيه</b> · النطاق العادل الاسترشادي: <b>"+money(loTotal)+"–"+money(hiTotal)+" جنيه</b> · الفرق عن المتوسط: <b>"+(totalDiff>=0?"+":"−")+money(Math.abs(totalDiff))+" جنيه</b>.</p>"
+    +"<p>ده حكم استرشادي بأسعار الجمعة 25 ديسمبر 2026، والجودة والتوصيل ممكن يفرقوا.</p>";
+});
+
+/* 2) البديل الأرخص */
+var ALT_GROUPS=[
+ ["zucchini","eggplant-romi","eggplant","eggplant-white","beans","peas","okra","cauliflower","cabbage","taro","potato","sweet-potato"],
+ ["tomato","cucumber","cucumber-sob","lettuce","carrot","beet","pepper","pepper-hot","pepper-colors","green-onion"],
+ ["molokhia","spinach","lettuce","green-onion","cabbage"],
+ ["orange","orange-s","orange-abu","mandarin","guava","banana","banana-moroccan","banana-imported","strawberry","cantaloupe","lemon"],
+ ["pom","fig","grapes","grapes-imported","apple","apple-us","mango","kaki"],
+ ["dates-samani","dates-zaghlul","dates-siwi"],
+ ["chicken","sasso","chicken-baladi","pane","tilapia","tilapia-mid","sardine","mackerel","bouri-mid","bouri-big"],
+ ["kandooz","bitalo","agali","gamusi","lamb","goat","gamali","habra-boneless","habra-bone","lamb-ribs","fillet","entrecote","sudani","brazilian"],
+ ["eggs-w","eggs-r","eggs-baladi"],
+ ["tilapia","tilapia-mid","tilapia-aswani","sardine","mackerel","bouri-mid","bouri-big","makarona-khaligi","makarona-fish"]
+];
+function alternativesFor(it){
+  var ids=null;
+  ALT_GROUPS.forEach(function(g){if(g.indexOf(it.id)!==-1&&!ids)ids=g;});
+  var pool=ids?ids.map(function(id){return byId[id];}).filter(Boolean)
+    :ITEMS.filter(function(x){return x.cat===it.cat&&x.unit===it.unit;});
+  return pool.filter(function(x){return x.id!==it.id&&x.unit===it.unit&&x.fairMid<it.fairMid;})
+    .sort(function(a,b){return a.fairMid-b.fairMid;}).slice(0,4);
+}
+$("altItem").innerHTML=itemOptions("zucchini");
+function renderAlternative(){
+  var it=byId[$("altItem").value];
+  var qty=Math.max(0.25,parseFloat($("altQty").value)||1);
+  var alts=alternativesFor(it), box=$("altBox");
+  box.className="resultbox show";
+  if(!alts.length){
+    box.innerHTML="<b>"+esc(it.name)+"</b> من أرخص اختيارات مجموعته النهاردة بمتوسط عادل "+fmtPrice(Math.round(it.fairMid*100)/100)+" جنيه/"+it.unit+"، فمفيش بديل أرخص واضح في نفس الاستخدام والوحدة.";
+    return;
+  }
+  box.innerHTML="<b>بدائل أرخص من "+esc(it.name)+"</b> (متوسطه العادل "+fmtPrice(Math.round(it.fairMid*100)/100)+" جنيه/"+it.unit+") لكمية "+qtyLabel(it,qty)+":"
+    +'<div class="newgrid">'+alts.map(function(a){
+      var save=(it.fairMid-a.fairMid)*qty;
+      var pct=Math.round((1-a.fairMid/it.fairMid)*100);
+      return '<div class="altcard"><h3>'+esc(a.name)+'</h3>'
+        +'<p>العادل الاسترشادي: <b>'+fairText(a)+' جنيه/'+a.unit+'</b></p>'
+        +'<p class="saveamt">توفير تقريبي '+money(save)+' جنيه ('+pct+'% أقل بمتوسط السعر)</p>'
+        +'<button type="button" class="addbtn" data-add="'+a.id+'">ضيفي البديل للسلة +</button></div>';
+    }).join("")+"</div><p>الحساب بمتوسط السعر العادل الاسترشادي النهاردة، والطعم والاستخدام مش متطابقين تمامًا.</p>";
+}
+$("altBtn").addEventListener("click",renderAlternative);
+$("altItem").addEventListener("change",renderAlternative);
+$("altQty").addEventListener("input",renderAlternative);
+renderAlternative();
+
+/* 3) صياد العروض: إرسال للتوثيق، من غير عروض وهمية */
+$("dealItem").innerHTML=itemOptions("tomato");
+function updateDeal(){
+  var it=byId[$("dealItem").value];
+  var txt="عرض تاجر للمراجعة والتوثيق في «سوق النهاردة»:\n"
+    +"المحل: "+($("dealShop").value.trim()||"…")+"\n"
+    +"العنوان والمنطقة: "+($("dealArea").value.trim()||"…")+"\n"
+    +"الصنف: "+it.name+"\n"
+    +"سعر العرض: "+($("dealPrice").value||"…")+" جنيه/"+it.unit+"\n"
+    +"ينتهي في: "+($("dealEnd").value||"…")+"\n"
+    +"تفاصيل: "+($("dealNote").value.trim()||"—")+"\n"
+    +"عارف إن العرض مش هيتنشر غير بعد المراجعة والتوثيق.";
+  $("dealWa").href="https://wa.me/"+OWNER+"?text="+encodeURIComponent(txt);
+}
+["dealShop","dealArea","dealItem","dealPrice","dealEnd","dealNote"].forEach(function(id){
+  $(id).addEventListener("input",updateDeal); $(id).addEventListener("change",updateDeal);
+});
+updateDeal();
+
+/* 4) تحدي وفّري 100 جنيه: سجل وتاريخ بدء الأسبوع محفوظان محليًا في
+   المتصفح (localStorage) ويُسترجعان عند العودة + ملخص واتساب.
+   الحفظ على الجهاز والمتصفح الحاليين فقط، كما هو مكتوب للزائرة. */
+var CHAL_KEY="souq-elnharda-save100-v1";
+var challenge=[], chalWeekStart=null, chalStoreOk=true, chalRestored=false;
+function chalToday(){
+  var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function chalValidDate(v){
+  if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  var d=new Date(v+"T12:00:00");
+  return !isNaN(d.getTime())&&
+    d.getFullYear()===+v.slice(0,4)&&d.getMonth()+1===+v.slice(5,7)&&d.getDate()===+v.slice(8,10);
+}
+function chalFmtDate(v){
+  if(!chalValidDate(v)) return "";
+  try{
+    return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"})
+      .format(new Date(v+"T12:00:00"));
+  }catch(e){ return v; }
+}
+function chalDayNumber(){
+  if(!chalValidDate(chalWeekStart)) return 0;
+  var ms=new Date(chalToday()+"T12:00:00")-new Date(chalWeekStart+"T12:00:00");
+  return Math.floor(ms/86400000)+1;
+}
+function saveChallenge(){
+  try{
+    window.localStorage.setItem(CHAL_KEY,JSON.stringify({weekStart:chalWeekStart,entries:challenge}));
+    chalStoreOk=true;
+  }catch(e){ chalStoreOk=false; }
+}
+function loadChallenge(){
+  challenge=[]; chalWeekStart=null; chalRestored=false;
+  try{
+    var raw=window.localStorage.getItem(CHAL_KEY);
+    if(!raw) return;
+    var data=JSON.parse(raw);
+    if(!data||typeof data!=="object") return;
+    if(chalValidDate(data.weekStart)) chalWeekStart=data.weekStart;
+    if(Array.isArray(data.entries)){
+      challenge=data.entries.filter(function(x){
+        return x&&typeof x==="object"&&isFinite(+x.before)&&isFinite(+x.after)&&+x.before>0&&+x.after>=0&&(+x.before-+x.after)>0;
+      }).slice(0,200).map(function(x){
+        return {label:String(x.label||"مشوار سوق").slice(0,80),before:+x.before,after:+x.after,
+          save:+x.before-+x.after,at:chalValidDate(x.at)?x.at:null};
+      });
+    }
+    chalRestored=challenge.length>0||!!chalWeekStart;
+  }catch(e){ chalStoreOk=false; }
+}
+function challengeText(){
+  var total=challenge.reduce(function(s,x){return s+x.save;},0);
+  var lines=["🏆 تحدي وفّري 100 جنيه — ملخص الأسبوع"];
+  if(chalWeekStart) lines.push("الأسبوع بدأ: "+chalFmtDate(chalWeekStart));
+  lines.push("");
+  challenge.forEach(function(x){
+    lines.push("• "+x.label+(x.at?" ("+chalFmtDate(x.at)+")":"")+": وفّرت "+money(x.save)+" جنيه (كنت هادفع "+money(x.before)+" ودفعت "+money(x.after)+")");
+  });
+  lines.push("","الإجمالي: "+money(total)+" من 100 جنيه"+(total>=100?" ✅ كملت التحدي!":"، ولسه "+money(100-total)+" جنيه."));
+  lines.push("من «سعر السوق النهاردة»");
+  return lines.join("\n");
+}
+function renderChallenge(){
+  var total=challenge.reduce(function(s,x){return s+x.save;},0);
+  $("chalBar").style.width=Math.min(100,total)+"%";
+  var weekEl=$("chalWeek"), day=chalDayNumber();
+  if(!chalStoreOk){
+    weekEl.textContent="المتصفح مانع الحفظ المحلي هنا، فالسجل هيبقى في الزيارة دي بس. ابعتي ملخص الأسبوع واتساب لنفسك عشان يفضل معاكي.";
+  }else if(chalWeekStart){
+    weekEl.textContent="أسبوعك بدأ يوم "+chalFmtDate(chalWeekStart)+" — النهاردة اليوم "+day+" من الأسبوع."
+      +(day>7?" عدى 7 أيام، دوسي «ابدئي أسبوع جديد» لما تخلصي الأسبوع ده.":"")
+      +(chalRestored?" رجعنا لك سجلك المحفوظ على المتصفح ده.":"");
+  }else{
+    weekEl.textContent="أول توفير تضيفيه هيبدأ أسبوعك النهاردة، وهنحفظ السجل وتاريخ البدء على المتصفح ده.";
+  }
+  $("chalSummary").textContent=!challenge.length
+    ? "لسه 0 من 100 جنيه. أول توفير هيبدأ التحدي."
+    : total>=100
+      ? "🎉 كملتي التحدي: وفّرتي "+money(total)+" جنيه في الأسبوع ده."
+      : "وفّرتي "+money(total)+" من 100 جنيه، ولسه "+money(100-total)+" جنيه على الهدف.";
+  $("chalLog").innerHTML=challenge.map(function(x,i){
+    return "<li><span>"+esc(x.label)+(x.at?"<small>"+esc(chalFmtDate(x.at))+"</small>":"")+"</span>"
+      +"<span>وفّرتي <b>"+money(x.save)+" جنيه</b> ("+money(x.before)+" ← "+money(x.after)+")</span>"
+      +'<button type="button" class="chal-del" data-chal-del="'+i+'" aria-label="احذفي توفير '+esc(x.label)+'">حذف</button></li>';
+  }).join("");
+  $("chalWa").href="https://wa.me/?text="+encodeURIComponent(challengeText());
+}
+$("chalLog").addEventListener("click",function(e){
+  var b=e.target.closest("[data-chal-del]"); if(!b) return;
+  challenge.splice(+b.getAttribute("data-chal-del"),1);
+  chalRestored=false; saveChallenge(); renderChallenge();
+  showToast("اتشال التوفير من السجل");
+});
+function addChallenge(){
+  var before=parseFloat($("chalBefore").value), after=parseFloat($("chalAfter").value);
+  if(!(before>0)||!(after>=0)){showToast("اكتبي كنت هتدفعي كام ودفعتي كام فعلًا");return;}
+  var save=before-after;
+  if(save<=0){showToast("مفيش توفير في المشوار ده، جربي بديل أرخص المرة الجاية");return;}
+  if(!chalWeekStart) chalWeekStart=chalToday();
+  challenge.push({label:$("chalLabel").value.trim().slice(0,80)||"مشوار سوق",before:before,after:after,save:save,at:chalToday()});
+  $("chalLabel").value=""; $("chalBefore").value=""; $("chalAfter").value="";
+  chalRestored=false; saveChallenge(); renderChallenge();
+  showToast(chalStoreOk?"اتضاف توفير "+money(save)+" جنيه واتحفظ 🏆":"اتضاف توفير "+money(save)+" جنيه، بس الحفظ المحلي مش متاح هنا");
+}
+$("chalAdd").addEventListener("click",addChallenge);
+["chalLabel","chalBefore","chalAfter"].forEach(function(id){
+  $(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addChallenge();}});
+});
+$("chalCopy").addEventListener("click",function(){
+  if(!challenge.length){showToast("ضيفي أول توفير الأول");return;}
+  copyText(challengeText(),"اتنسخ ملخص التحدي ✓");
+});
+$("chalWa").addEventListener("click",function(e){
+  if(!challenge.length){e.preventDefault();showToast("ضيفي أول توفير الأول");}
+});
+/* بدء أسبوع جديد بيمسح السجل، فأول دوسة تأكيد والتانية تنفيذ */
+var chalResetArmed=false, chalResetTimer=null;
+$("chalReset").addEventListener("click",function(){
+  var btn=$("chalReset");
+  if(challenge.length&&!chalResetArmed){
+    chalResetArmed=true; btn.classList.add("confirm");
+    btn.textContent="متأكدة؟ دوسي تاني لبدء أسبوع جديد ومسح السجل";
+    showToast("ابعتي الملخص واتساب الأول لو عايزة نسخة منه");
+    clearTimeout(chalResetTimer);
+    chalResetTimer=setTimeout(function(){
+      chalResetArmed=false; btn.classList.remove("confirm"); btn.textContent="ابدئي أسبوع جديد";
+    },6000);
+    return;
+  }
+  clearTimeout(chalResetTimer); chalResetArmed=false;
+  btn.classList.remove("confirm"); btn.textContent="ابدئي أسبوع جديد";
+  challenge=[]; chalWeekStart=chalToday(); chalRestored=false;
+  saveChallenge(); renderChallenge();
+  showToast("بدأنا أسبوع جديد من النهاردة 🏆");
+});
+/* لو السجل اتعدل في تاب تانية على نفس المتصفح، حدّثي العرض هنا */
+window.addEventListener("storage",function(e){
+  if(e.key===CHAL_KEY){loadChallenge();renderChallenge();}
+});
+loadChallenge();
+renderChallenge();
+/* 5) مؤشر الغلاء: خط أساس النهاردة بس */
+function renderIndex(){
+  var ids=["tomato","potato","onion-r","cucumber-sob","orange","chicken","eggs-w"];
+  var lo=0,hi=0;
+  var parts=ids.map(function(id){
+    var it=byId[id]; lo+=it.fair[0]; hi+=it.fair[1];
+    return esc(it.name)+" "+fairText(it)+" ج/"+it.unit;
+  });
+  var region=$("regionSel")?$("regionSel").value:"شبرا";
+  $("indexBox").innerHTML="<b>خط أساس "+esc(region)+" — الجمعة 25 ديسمبر 2026:</b> سلة أساسية من كيلو طماطم وبطاطس وبصل أحمر وخيار وبرتقال بلدي وفراخ بيضاء وكرتونة بيض أبيض = <b>"+money(lo)+"–"+money(hi)+" جنيه</b> بالسعر العادل الاسترشادي.<br>"
+    +parts.join(" · ")
+    +"<br><b>المؤشر نفسه لسه مش متاح:</b> محتاجين نفس السلة في أسبوع تاني وبلاغات منطقة قابلة للمراجعة، وبعدها نعرض نسبة الطلوع أو النزول بتاريخها.";
+}
+renderIndex();
+if($("regionSel")) $("regionSel").addEventListener("change",renderIndex);
+
+/* 6) سلة البيت حسب الميزانية */
+var HOME_CANDIDATES=[
+ {id:"cabbage",q:1},{id:"cauliflower",q:1},{id:"carrot",q:1},
+ {staple:"مكرونة سائبة",q:0.5,price:28.4},
+ {id:"potato",q:1},{id:"orange",q:1},{id:"tomato",q:1},
+ {staple:"أرز معبأ",q:1,price:35.12},
+ {id:"chicken",q:0.5},{id:"banana",q:0.5},{id:"sweet-potato",q:1},
+ {id:"onion-r",q:1},{id:"guava",q:1},{id:"mandarin",q:1},
+ {staple:"عدس معبأ",q:0.5,price:69},
+ {id:"tilapia",q:0.5},{id:"eggs-w",q:1},{id:"lemon",q:0.5}
+];
+var homePicked=[];
+function renderHomeBasket(){
+  var budget=Math.max(50,parseFloat($("homeBudget").value)||200);
+  var spent=0; homePicked=[];
+  HOME_CANDIDATES.forEach(function(c){
+    var name,unit,cost;
+    if(c.id){var it=byId[c.id];name=it.name;unit=it.unit;cost=it.fairMid*c.q;}
+    else{name=c.staple;unit="كيلو";cost=c.price*c.q;}
+    if(spent+cost<=budget){homePicked.push({id:c.id||null,name:name,q:c.q,unit:unit,cost:cost});spent+=cost;}
+  });
+  var box=$("homeBox"); box.className="resultbox show";
+  var lines=homePicked.map(function(x){
+    return "<li>"+esc(x.name)+": "+(x.unit==="كيلو"?(x.q===0.5?"نص كيلو":x.q+" كيلو"):x.q+" "+x.unit)+" — حوالي "+money(x.cost)+" جنيه</li>";
+  }).join("");
+  var orderLines=["السلام عليكم، عايزة أطلب سلة البيت دي:",""];
+  homePicked.forEach(function(x){orderLines.push("• "+x.name+": "+(x.unit==="كيلو"?(x.q===0.5?"نص كيلو":x.q+" كيلو"):x.q+" "+x.unit));});
+  orderLines.push("","الميزانية: "+money(budget)+" جنيه · الإجمالي التقريبي بالسعر العادل الاسترشادي: "+money(spent)+" جنيه (أسعار الجمعة 25 ديسمبر 2026)");
+  orderLines.push("من «سعر السوق النهاردة». من فضلك أكد السعر النهائي والتوفر قبل التنفيذ.");
+  var orderText=orderLines.join("\n");
+  box.innerHTML="<b>سلة بيت في حدود "+money(budget)+" جنيه</b> (بمتوسط السعر العادل الاسترشادي، والسلع الأساسية بأسعارها المنشورة النهاردة):<ul>"+lines+"</ul>"
+    +"<p>الإجمالي التقريبي: <b>"+money(spent)+" جنيه</b> ويفضل حوالي <b>"+money(budget-spent)+" جنيه</b>. السعر النهائي بيتأكد مع المحل.</p>"
+    +'<div class="actions"><button class="btn ghost" type="button" id="homeAdd">ضيفي أصناف السوق للسلة</button>'
+    +'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(orderText)+'">ابعت الطلب واتساب لمحل</a>'
+    +'<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/'+OWNER+'?text='+encodeURIComponent(orderText+'\n\nمحتاجة مساعدة ألاقي محل متعاون في شبرا.')+'">اطلب مساعدة سوق النهاردة</a></div>';
+  $("homeAdd").addEventListener("click",function(){
+    homePicked.forEach(function(x){if(x.id)basket[x.id]=(basket[x.id]||0)+x.q;});
+    renderBasket(); renderGrid();
+    showToast("أصناف سلة البيت اتضافت لسلتك 🧺");
+    document.getElementById("basket").scrollIntoView({behavior:"smooth"});
+  });
+}
+$("homeBtn").addEventListener("click",renderHomeBasket);
+$("homeBudget").addEventListener("input",renderHomeBasket);
+document.querySelectorAll("[data-home-b]").forEach(function(b){
+  b.addEventListener("click",function(){$("homeBudget").value=b.getAttribute("data-home-b");renderHomeBasket();});
+});
+renderHomeBasket();
+
+/* 7) مجتمع سوق النهاردة */
+$("commItem").innerHTML=itemOptions("tomato");
+function communityText(){
+  var it=byId[$("commItem").value];
+  return "بلاغ مجتمع «سوق النهاردة» (غير موثق لحد المراجعة):\n"
+    +"الصنف: "+it.name+"\n"
+    +"السعر اللي شفته: "+($("commPrice").value||"…")+" جنيه/"+it.unit+"\n"
+    +"المحل أو السوق: "+($("commShop").value.trim()||"…")+"\n"
+    +"المنطقة: "+($("commArea").value.trim()||($("regionSel")?$("regionSel").value:"…"))+"\n"
+    +"تفاصيل: "+($("commNote").value.trim()||"—")+"\n"
+    +"هرافق صورة السعر أو العرض في المحادثة دي إن وجدت.";
+}
+function updateCommunity(){$("commWa").href="https://wa.me/"+OWNER+"?text="+encodeURIComponent(communityText());}
+["commItem","commPrice","commShop","commArea","commNote"].forEach(function(id){
+  $(id).addEventListener("input",updateCommunity); $(id).addEventListener("change",updateCommunity);
+});
+updateCommunity();
+$("commCopy").addEventListener("click",function(){copyText(communityText(),"اتنسخ بلاغ المجتمع ✓");});
+
+/* رسائل الإطلاق الجاهزة */
+[["consumerMsg","consumerWa"],["traderMsg","traderWa"],["referralMsg","referralWa"]].forEach(function(pair){
+  var el=$(pair[0]), a=$(pair[1]);
+  if(el&&a) a.href="https://wa.me/?text="+encodeURIComponent(el.textContent.trim());
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-copy-msg]");
+  if(!b) return;
+  var el=$(b.getAttribute("data-copy-msg"));
+  if(el) copyText(el.textContent.trim(),"اتنسخت الرسالة ✓ الصقيها في أي مكان");
 });
 })();
 </script>
